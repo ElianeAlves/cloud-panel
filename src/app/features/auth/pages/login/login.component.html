@@ -1,0 +1,37 @@
+<div class="login-page">
+  <div class="login-card">
+
+    <h2>Cloud Panel</h2>
+    <p>Acesse sua conta para continuar.</p>
+
+    <po-input
+      name="login"
+      p-label="Usuário"
+      p-placeholder="Digite seu usuário"
+      [ngModel]="login()"
+      (ngModelChange)="login.set($event)">
+    </po-input>
+
+    <po-password
+      name="password"
+      p-label="Senha"
+      p-placeholder="Digite sua senha"
+      [ngModel]="password()"
+      (ngModelChange)="password.set($event)">
+    </po-password>
+
+    @if (errorMessage()) {
+      <p class="error-message">{{ errorMessage() }}</p>
+    }
+
+    <po-button
+      p-label="Entrar"
+      p-kind="primary"
+      [p-loading]="loading()"
+      (p-click)="entrar()">
+    </po-button>
+
+    <small>Usuário de demonstração: admin / admin</small>
+
+  </div>
+</div>
