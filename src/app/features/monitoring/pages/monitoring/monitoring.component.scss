@@ -1,0 +1,88 @@
+.monitoring-page {
+  color: #0f172a;
+}
+
+.monitoring-metric {
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.monitoring-metric:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 20px rgb(15 23 42 / 6%);
+}
+
+.summary-icon {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.65rem;
+}
+
+.summary-icon-blue {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+}
+
+.summary-icon-violet {
+  background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+}
+
+.summary-icon-cyan {
+  background: linear-gradient(135deg, #cffafe, #a5f3fc);
+}
+
+.monitoring-chart {
+  background-image: linear-gradient(to top, #f8fafc 1px, transparent 1px);
+  background-size: 100% 25%;
+}
+
+.chart-grid {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.chart-grid-75 {
+  top: 25%;
+}
+
+.chart-grid-50 {
+  top: 50%;
+}
+
+.chart-grid-25 {
+  top: 75%;
+}
+
+.chart-bar {
+  min-height: 0.5rem;
+  background: linear-gradient(180deg, #60a5fa, #3b82f6);
+}
+
+.activity-marker {
+  flex: 0 0 auto;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-top: 0.25rem;
+  border-radius: 9999px;
+}
+
+.activity-marker-success {
+  background: #10b981;
+}
+
+.activity-marker-info {
+  background: #3b82f6;
+}
+
+.activity-marker-warning {
+  background: #f59e0b;
+}
+
+.activity-marker-danger {
+  background: #ef4444;
+}

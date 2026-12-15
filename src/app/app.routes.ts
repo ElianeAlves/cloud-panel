@@ -42,6 +42,14 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'monitoring',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/monitoring/pages/monitoring/monitoring.component').then(
+        (m) => m.MonitoringComponent,
+      ),
+  },
+  {
     path: '',
     redirectTo: 'dashboard',
     pathMatch: 'full',
