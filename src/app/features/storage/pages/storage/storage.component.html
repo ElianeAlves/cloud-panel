@@ -1,0 +1,110 @@
+<main class="storage-page mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">
+  <header class="mb-7">
+    <p class="mb-1 text-sm font-medium text-slate-500">Infraestrutura</p>
+    <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Storage</h1>
+    <p class="mt-1 text-sm text-slate-500">Gerencie seus buckets, arquivos e capacidade de armazenamento.</p>
+  </header>
+
+  <section aria-label="Resumo do storage" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    @for (item of summary; track item.label) {
+      <article class="storage-summary-card rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="mb-5 flex items-center justify-between gap-3">
+          <h2 class="text-sm font-medium text-slate-500">{{ item.label }}</h2>
+          <span class="summary-icon" [ngClass]="'summary-icon-' + item.accent" aria-hidden="true"></span>
+        </div>
+        <p class="text-3xl font-semibold tracking-tight text-slate-900">{{ item.value }}</p>
+        <p class="mt-2 text-xs text-slate-500">{{ item.detail }}</p>
+      </article>
+    }
+  </section>
+
+  <section class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_0.6fr]">
+    <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div class="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">Buckets de armazenamento</h2>
+          <p class="mt-1 text-sm text-slate-500">Seus espaços de armazenamento de objetos</p>
+        </div>
+        <span class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+          {{ buckets.length }} buckets
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[640px] border-collapse text-left">
+          <thead>
+            <tr class="border-b border-slate-100 text-xs font-medium uppercase tracking-wide text-slate-400">
+              <th class="pb-3 pr-4">Nome</th>
+              <th class="pb-3 pr-4">Região</th>
+              <th class="pb-3 pr-4">Armazenamento</th>
+              <th class="pb-3 pr-4">Acesso</th>
+              <th class="pb-3">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            @for (bucket of buckets; track bucket.name) {
+              <tr>
+                <td class="py-4 pr-4">
+                  <p class="text-sm font-medium text-slate-800">{{ bucket.name }}</p>
+                  <p class="mt-1 text-xs text-slate-400">{{ bucket.objects }} objetos</p>
+                </td>
+                <td class="py-4 pr-4 text-sm text-slate-600">{{ bucket.region }}</td>
+                <td class="w-48 py-4 pr-4">
+                  <div class="mb-1.5 flex justify-between gap-2 text-xs text-slate-500">
+                    <span>{{ bucket.used }}</span>
+                    <span>{{ bucket.capacity }}</span>
+                  </div>
+                  <div
+                    class="h-1.5 overflow-hidden rounded-full bg-slate-100"
+                    role="progressbar"
+                    [attr.aria-label]="'Uso do bucket ' + bucket.name"
+                    [attr.aria-valuenow]="bucket.usedPercentage"
+                    aria-valuemin="0"
+                    aria-valuemax="100">
+                    <div class="h-full rounded-full bg-blue-500" [style.width.%]="bucket.usedPercentage"></div>
+                  </div>
+                </td>
+                <td class="py-4 pr-4">
+                  <po-tag
+                    [p-label]="bucket.accessLabel"
+                    [p-type]="tagTypes[bucket.accessType]">
+                  </po-tag>
+                </td>
+                <td class="py-4">
+                  <po-tag
+                    [p-label]="bucket.statusLabel"
+                    [p-type]="tagTypes[bucket.statusType]">
+                  </po-tag>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div class="mb-5">
+        <h2 class="text-base font-semibold text-slate-900">Atividade recente</h2>
+        <p class="mt-1 text-sm text-slate-500">Últimas alterações no storage</p>
+      </div>
+      <ul class="space-y-5">
+        @for (activity of activities; track activity.title) {
+          <li class="flex gap-3">
+            <span class="activity-marker" [ngClass]="'activity-marker-' + activity.kind" aria-hidden="true"></span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-medium text-slate-800">{{ activity.title }}</h3>
+              <p class="mt-1 break-all text-xs text-slate-500">{{ activity.description }}</p>
+              <time class="mt-2 block text-xs text-slate-400">{{ activity.time }}</time>
+            </div>
+          </li>
+        }
+      </ul>
+    </article>
+  </section>
+
+  <footer class="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+    <span>Cloud Panel · Ambiente de demonstração</span>
+    <span>Dados mockados para visualização</span>
+  </footer>
+</main>

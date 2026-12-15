@@ -1,0 +1,55 @@
+.storage-page {
+  color: #0f172a;
+}
+
+.storage-summary-card {
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.storage-summary-card:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 20px rgb(15 23 42 / 6%);
+}
+
+.summary-icon {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.65rem;
+}
+
+.summary-icon-blue {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+}
+
+.summary-icon-violet {
+  background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+}
+
+.summary-icon-cyan {
+  background: linear-gradient(135deg, #cffafe, #a5f3fc);
+}
+
+.activity-marker {
+  flex: 0 0 auto;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-top: 0.25rem;
+  border-radius: 9999px;
+}
+
+.activity-marker-success {
+  background: #10b981;
+}
+
+.activity-marker-info {
+  background: #3b82f6;
+}
+
+.activity-marker-warning {
+  background: #f59e0b;
+}

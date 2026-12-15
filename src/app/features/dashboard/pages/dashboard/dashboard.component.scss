@@ -1,0 +1,79 @@
+.dashboard {
+  color: #0f172a;
+}
+
+.metric-card {
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 20px rgb(15 23 42 / 6%);
+}
+
+.metric-icon {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.65rem;
+}
+
+.metric-icon-blue {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+}
+
+.metric-icon-violet {
+  background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+}
+
+.metric-icon-cyan {
+  background: linear-gradient(135deg, #cffafe, #a5f3fc);
+}
+
+.metric-icon-amber {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+}
+
+.usage-bar-blue {
+  background: #3b82f6;
+}
+
+.usage-bar-violet {
+  background: #8b5cf6;
+}
+
+.usage-bar-cyan {
+  background: #06b6d4;
+}
+
+.status-pulse {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #10b981;
+  box-shadow: 0 0 0 3px #d1fae5;
+}
+
+.activity-marker {
+  flex: 0 0 auto;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-top: 0.25rem;
+  border-radius: 9999px;
+}
+
+.activity-marker-success {
+  background: #10b981;
+}
+
+.activity-marker-info {
+  background: #3b82f6;
+}
+
+.activity-marker-warning {
+  background: #f59e0b;
+}

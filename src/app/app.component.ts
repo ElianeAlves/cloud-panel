@@ -25,17 +25,13 @@ import { AuthService } from './core/services/auth.service';
 export class AppComponent {
   private authService = inject(AuthService);
   readonly menus: Array<PoMenuItem> = [
-    { label: 'Dashboard', action: this.onClick.bind(this) },
+    { label: 'Dashboard', link: '/dashboard' },
     { label: 'Servidores', action: () => '' },
     { label: 'Bancos', action: () => '' },
-    { label: 'Storage', action: () => '' },
+    { label: 'Storage', link: '/storage' },
     { label: 'Monitoramento', action: () => '' },
     { label: 'Usuários', action: () => '' },
     { label: 'Configurações', action: () => '' },
     { label: 'Logout', action: () => this.authService.logout() },
   ];
-
-  private onClick() {
-    alert('Clicked in menu item');
-  }
 }

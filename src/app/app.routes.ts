@@ -10,24 +10,28 @@ export const routes: Routes = [
       ),
   },
   {
-    path: '',
+    path: 'dashboard',
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/dashboard/pages/dashboard/dashboard.component').then(
         (m) => m.DashboardComponent,
       ),
-    children: [
-      {
-        path: '',
-        redirectTo: 'dashboard',
-        pathMatch: 'full',
-      },
-    ],
   },
-
-  // Qualquer rota desconhecida volta para o início
+  {
+    path: 'storage',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/storage/pages/storage/storage.component').then(
+        (m) => m.StorageComponent,
+      ),
+  },
+  {
+    path: '',
+    redirectTo: 'dashboard',
+    pathMatch: 'full',
+  },
   {
     path: '**',
-    redirectTo: '',
+    redirectTo: 'dashboard',
   },
 ];
