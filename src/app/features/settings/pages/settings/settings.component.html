@@ -1,0 +1,64 @@
+<main class="settings-page mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">
+  <header class="mb-7">
+    <p class="mb-1 text-sm font-medium text-slate-500">Organização</p>
+    <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Configurações</h1>
+    <p class="mt-1 text-sm text-slate-500">Preferências gerais, notificações e segurança da sua conta.</p>
+  </header>
+
+  <section aria-label="Avisos da conta" class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+    @for (notice of notices; track notice.title) {
+      <article class="notice-card flex gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <span class="notice-marker" [ngClass]="'notice-marker-' + notice.kind" aria-hidden="true"></span>
+        <div>
+          <h2 class="text-sm font-semibold text-slate-800">{{ notice.title }}</h2>
+          <p class="mt-1 text-sm text-slate-500">{{ notice.description }}</p>
+        </div>
+      </article>
+    }
+  </section>
+
+  <div class="grid grid-cols-1 items-start gap-6 xl:grid-cols-[1fr_300px]">
+    <div class="space-y-6">
+      @for (group of groups; track group.title) {
+        <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div class="mb-5">
+            <h2 class="text-base font-semibold text-slate-900">{{ group.title }}</h2>
+            <p class="mt-1 text-sm text-slate-500">{{ group.description }}</p>
+          </div>
+          <dl class="divide-y divide-slate-100">
+            @for (item of group.items; track item.label) {
+              <div class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <dt class="text-sm font-medium text-slate-800">{{ item.label }}</dt>
+                  <dd class="mt-1 text-xs text-slate-500">{{ item.description }}</dd>
+                </div>
+                <div class="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
+                  <span class="text-sm text-slate-600">{{ item.value }}</span>
+                  @if (item.status && item.statusType) {
+                    <po-tag [p-label]="item.status" [p-type]="tagTypes[item.statusType]"></po-tag>
+                  }
+                </div>
+              </div>
+            }
+          </dl>
+        </section>
+      }
+    </div>
+
+    <aside class="rounded-xl border border-blue-100 bg-blue-50 p-5">
+      <span class="mb-4 grid h-10 w-10 place-items-center rounded-lg bg-white text-sm font-bold text-blue-600" aria-hidden="true">CP</span>
+      <h2 class="text-base font-semibold text-slate-900">Plano atual</h2>
+      <p class="mt-1 text-sm text-slate-600">Cloud Panel Pro</p>
+      <div class="my-4 border-t border-blue-100"></div>
+      <p class="text-xs leading-5 text-slate-600">
+        Sua organização tem acesso a recursos avançados de infraestrutura e monitoramento.
+      </p>
+      <p class="mt-4 text-xs font-medium text-blue-700">Renovação em 15 de janeiro de 2027</p>
+    </aside>
+  </div>
+
+  <footer class="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+    <span>Cloud Panel · Ambiente de demonstração</span>
+    <span>Configurações ilustrativas · dados mockados</span>
+  </footer>
+</main>

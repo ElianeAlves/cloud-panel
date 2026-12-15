@@ -1,0 +1,34 @@
+.settings-page {
+  color: #0f172a;
+}
+
+.notice-card {
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.notice-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 20px rgb(15 23 42 / 6%);
+}
+
+.notice-marker {
+  flex: 0 0 auto;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-top: 0.25rem;
+  border-radius: 9999px;
+}
+
+.notice-marker-success {
+  background: #10b981;
+}
+
+.notice-marker-info {
+  background: #3b82f6;
+}
+
+.notice-marker-warning {
+  background: #f59e0b;
+}

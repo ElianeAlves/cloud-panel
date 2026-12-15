@@ -31,7 +31,7 @@ export class AppComponent {
     { label: 'Storage', link: '/storage' },
     { label: 'Monitoramento', link: '/monitoring' },
     { label: 'Usuários', link: '/users' },
-    { label: 'Configurações', action: () => '' },
+    { label: 'Configurações', link: '/settings' },
     { label: 'Logout', action: () => this.authService.logout() },
   ];
 }
