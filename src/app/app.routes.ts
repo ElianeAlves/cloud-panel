@@ -50,6 +50,14 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'users',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/users/pages/users/users.component').then(
+        (m) => m.UsersComponent,
+      ),
+  },
+  {
     path: '',
     redirectTo: 'dashboard',
     pathMatch: 'full',

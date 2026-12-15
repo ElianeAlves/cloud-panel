@@ -30,7 +30,7 @@ export class AppComponent {
     { label: 'Bancos', link: '/databases' },
     { label: 'Storage', link: '/storage' },
     { label: 'Monitoramento', link: '/monitoring' },
-    { label: 'Usuários', action: () => '' },
+    { label: 'Usuários', link: '/users' },
     { label: 'Configurações', action: () => '' },
     { label: 'Logout', action: () => this.authService.logout() },
   ];
