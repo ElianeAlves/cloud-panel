@@ -3,7 +3,6 @@ import { Router } from '@angular/router';
 import { PoButtonModule, PoFieldModule } from '@po-ui/ng-components';
 
 import { AuthService } from '../../../../core/services/auth.service';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 @Component({
