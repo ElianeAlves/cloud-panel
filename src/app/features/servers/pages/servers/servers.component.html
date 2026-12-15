@@ -1,0 +1,105 @@
+<main class="servers-page mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">
+  <header class="mb-7">
+    <p class="mb-1 text-sm font-medium text-slate-500">Infraestrutura</p>
+    <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Servidores</h1>
+    <p class="mt-1 text-sm text-slate-500">Acompanhe suas instâncias e o consumo de recursos.</p>
+  </header>
+
+  <section aria-label="Resumo dos servidores" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    @for (metric of metrics; track metric.label) {
+      <article class="server-metric rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="mb-5 flex items-center justify-between gap-3">
+          <h2 class="text-sm font-medium text-slate-500">{{ metric.label }}</h2>
+          <span class="summary-icon" [ngClass]="'summary-icon-' + metric.accent" aria-hidden="true"></span>
+        </div>
+        <p class="text-3xl font-semibold tracking-tight text-slate-900">{{ metric.value }}</p>
+        <p class="mt-2 text-xs text-slate-500">{{ metric.detail }}</p>
+      </article>
+    }
+  </section>
+
+  <section class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_0.6fr]">
+    <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div class="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">Instâncias</h2>
+          <p class="mt-1 text-sm text-slate-500">Status e consumo dos seus servidores</p>
+        </div>
+        <span class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+          {{ servers.length }} servidores
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[720px] border-collapse text-left">
+          <thead>
+            <tr class="border-b border-slate-100 text-xs font-medium uppercase tracking-wide text-slate-400">
+              <th class="pb-3 pr-4">Servidor</th>
+              <th class="pb-3 pr-4">Status</th>
+              <th class="pb-3 pr-4">CPU</th>
+              <th class="pb-3 pr-4">Memória</th>
+              <th class="pb-3">Uptime</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            @for (server of servers; track server.name) {
+              <tr>
+                <td class="py-4 pr-4">
+                  <p class="text-sm font-medium text-slate-800">{{ server.name }}</p>
+                  <p class="mt-1 text-xs text-slate-400">{{ server.address }} · {{ server.plan }}</p>
+                  <p class="mt-1 text-xs text-slate-400">{{ server.region }}</p>
+                </td>
+                <td class="py-4 pr-4">
+                  <po-tag [p-label]="server.status" [p-type]="tagTypes[server.statusType]"></po-tag>
+                </td>
+                <td class="w-28 py-4 pr-4">
+                  <div class="mb-1.5 flex justify-between gap-2 text-xs text-slate-500">
+                    <span>{{ server.cpu }}%</span>
+                  </div>
+                  <div class="h-1.5 overflow-hidden rounded-full bg-slate-100" role="progressbar"
+                    [attr.aria-label]="'Uso de CPU em ' + server.name"
+                    [attr.aria-valuenow]="server.cpu" aria-valuemin="0" aria-valuemax="100">
+                    <div class="h-full rounded-full bg-blue-500" [style.width.%]="server.cpu"></div>
+                  </div>
+                </td>
+                <td class="w-28 py-4 pr-4">
+                  <div class="mb-1.5 text-xs text-slate-500">{{ server.memory }}%</div>
+                  <div class="h-1.5 overflow-hidden rounded-full bg-slate-100" role="progressbar"
+                    [attr.aria-label]="'Uso de memória em ' + server.name"
+                    [attr.aria-valuenow]="server.memory" aria-valuemin="0" aria-valuemax="100">
+                    <div class="h-full rounded-full bg-violet-500" [style.width.%]="server.memory"></div>
+                  </div>
+                </td>
+                <td class="py-4 text-sm text-slate-600">{{ server.uptime }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div class="mb-5">
+        <h2 class="text-base font-semibold text-slate-900">Atividade recente</h2>
+        <p class="mt-1 text-sm text-slate-500">Eventos das suas instâncias</p>
+      </div>
+      <ul class="space-y-5">
+        @for (activity of activities; track activity.title) {
+          <li class="flex gap-3">
+            <span class="activity-marker" [ngClass]="'activity-marker-' + activity.kind" aria-hidden="true"></span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-medium text-slate-800">{{ activity.title }}</h3>
+              <p class="mt-1 text-xs text-slate-500">{{ activity.description }}</p>
+              <time class="mt-2 block text-xs text-slate-400">{{ activity.time }}</time>
+            </div>
+          </li>
+        }
+      </ul>
+    </article>
+  </section>
+
+  <footer class="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+    <span>Cloud Panel · Ambiente de demonstração</span>
+    <span>Dados mockados para visualização</span>
+  </footer>
+</main>

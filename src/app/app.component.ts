@@ -26,7 +26,7 @@ export class AppComponent {
   private authService = inject(AuthService);
   readonly menus: Array<PoMenuItem> = [
     { label: 'Dashboard', link: '/dashboard' },
-    { label: 'Servidores', action: () => '' },
+    { label: 'Servidores', link: '/servers' },
     { label: 'Bancos', action: () => '' },
     { label: 'Storage', link: '/storage' },
     { label: 'Monitoramento', action: () => '' },

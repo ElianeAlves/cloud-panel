@@ -26,6 +26,14 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'servers',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/servers/pages/servers/servers.component').then(
+        (m) => m.ServersComponent,
+      ),
+  },
+  {
     path: '',
     redirectTo: 'dashboard',
     pathMatch: 'full',
