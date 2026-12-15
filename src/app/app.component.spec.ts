@@ -1,5 +1,5 @@
+import { provideRouter } from '@angular/router';
 import { TestBed, waitForAsync } from '@angular/core/testing';
-import { provideHttpClient } from '@angular/common/http';
 
 import { AppComponent } from './app.component';
 
@@ -7,7 +7,7 @@ describe('AppComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [AppComponent],
-      providers: [provideHttpClient()],
+      providers: [provideRouter([])],
     }).compileComponents();
   }));
 
@@ -16,5 +16,13 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     const app = fixture.componentInstance;
     expect(app).toBeTruthy();
+  });
+
+  it('should keep the authenticated shell outside the root outlet', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('router-outlet')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('po-menu')).toBeNull();
   });
 });
