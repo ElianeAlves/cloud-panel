@@ -1,41 +1,135 @@
-<div class="flex min-h-screen items-center justify-center">
-  <div class="grid px-40 py-20 items-center justify-items-center gap-2 rounded-xl bg-blue-200 shadow-blue-400 shadow-2xl">
+<div class="login-layout min-h-screen lg:grid lg:grid-cols-2">
+  <aside class="login-visual relative hidden overflow-hidden px-10 py-8 text-white lg:flex lg:flex-col lg:justify-between xl:px-14">
+    <div class="login-orb login-orb-one" aria-hidden="true"></div>
+    <div class="login-orb login-orb-two" aria-hidden="true"></div>
+    <div class="login-grid" aria-hidden="true"></div>
 
-    <h2 class="text-3xl font-bold">Cloud Panel</h2>
+    <div class="relative z-10 flex items-center gap-3">
+      <span class="login-brand-mark grid h-11 w-11 place-items-center rounded-xl">
+        <svg viewBox="0 0 32 32" class="h-7 w-7" fill="none" aria-hidden="true">
+          <path d="M8.2 22.8h15.1a5.2 5.2 0 0 0 .4-10.4 8.1 8.1 0 0 0-15.5 2A4.3 4.3 0 0 0 8.2 22.8Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m12.4 18.1 2.4 2.3 5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <div>
+        <p class="text-lg font-semibold tracking-tight">Cloud Panel</p>
+        <p class="text-xs text-blue-200">Plataforma de gerenciamento cloud</p>
+      </div>
+    </div>
 
-    <p>Acesse sua conta para continuar.</p>
+    <div class="relative z-10 max-w-xl py-8">
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-blue-100">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        Sua infraestrutura, em um só lugar
+      </p>
+      <h1 class="text-4xl font-semibold leading-tight tracking-tight xl:text-5xl">
+        Mais controle.<br />
+        <span class="text-blue-300">Menos complexidade.</span>
+      </h1>
+      <p class="mt-4 max-w-lg text-base leading-7 text-slate-300">
+        Gerencie servidores, bancos de dados e armazenamento em uma experiência simples e segura.
+      </p>
 
-    <po-input
-      class="w-full"
-      name="login"
-      p-label="Usuário"
-      p-placeholder="Digite seu usuário"
-      [ngModel]="login()"
-      (ngModelChange)="login.set($event)">
-    </po-input>
+      <div class="mt-7 grid gap-3 sm:grid-cols-2">
+        <div class="login-feature rounded-xl border border-white/10 bg-white/5 p-4">
+          <span class="mb-3 grid h-9 w-9 place-items-center rounded-lg bg-blue-400/15 text-blue-200" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none">
+              <rect x="4" y="4" width="16" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/>
+              <rect x="4" y="14" width="16" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M7.5 7h.01M7.5 17h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <p class="text-sm font-medium text-white">Infraestrutura completa</p>
+          <p class="mt-1 text-xs leading-5 text-slate-400">Recursos e serviços sempre à vista.</p>
+        </div>
+        <div class="login-feature rounded-xl border border-white/10 bg-white/5 p-4">
+          <span class="mb-3 grid h-9 w-9 place-items-center rounded-lg bg-cyan-400/15 text-cyan-200" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none">
+              <path d="M4 17.5 9 12l3.5 3.5L20 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M15.5 7H20v4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <p class="text-sm font-medium text-white">Visibilidade em tempo real</p>
+          <p class="mt-1 text-xs leading-5 text-slate-400">Acompanhe saúde e consumo dos recursos.</p>
+        </div>
+      </div>
+    </div>
 
-    <po-password
-      class="w-full"
-      name="password"
-      p-label="Senha"
-      p-placeholder="Digite sua senha"
-      [ngModel]="password()"
-      (ngModelChange)="password.set($event)">
-    </po-password>
+    <p class="relative z-10 text-xs text-slate-400">© 2026 Cloud Panel. Todos os direitos reservados.</p>
+  </aside>
 
-    @if (errorMessage()) {
-      <p class="text-red-600">{{ errorMessage() }}</p>
-    }
+  <main class="login-main flex min-h-screen items-center justify-center px-5 py-10 sm:px-8">
+    <section class="w-full max-w-[420px]">
+      <div class="mb-8 flex items-center gap-3 lg:hidden">
+        <span class="login-mobile-mark grid h-10 w-10 place-items-center rounded-xl text-white">
+          <svg viewBox="0 0 32 32" class="h-6 w-6" fill="none" aria-hidden="true">
+            <path d="M8.2 22.8h15.1a5.2 5.2 0 0 0 .4-10.4 8.1 8.1 0 0 0-15.5 2A4.3 4.3 0 0 0 8.2 22.8Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="m12.4 18.1 2.4 2.3 5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="text-lg font-semibold tracking-tight text-slate-900">Cloud Panel</span>
+      </div>
 
-    <po-button
-      class="po-md-6"
-      p-label="Entrar"
-      p-kind="primary"
-      [p-loading]="loading()"
-      (p-click)="entrar()">
-    </po-button>
+      <div class="mb-6">
+        <p class="mb-2 text-sm font-semibold text-blue-600">BEM-VINDO DE VOLTA</p>
+        <h2 class="text-3xl font-semibold tracking-tight text-slate-900">Acesse sua conta</h2>
+        <p class="mt-2 text-sm leading-6 text-slate-500">Entre com suas credenciais para continuar no painel.</p>
+      </div>
 
-    <p>Usuário de demonstração: admin / admin</p>
+      <form class="login-form space-y-4" (ngSubmit)="entrar()">
+        <po-input
+          class="w-full"
+          name="login"
+          p-label="Usuário"
+          p-placeholder="Digite seu usuário"
+          [ngModel]="login()"
+          (ngModelChange)="login.set($event)">
+        </po-input>
 
-  </div>
+        <po-password
+          class="w-full"
+          name="password"
+          p-label="Senha"
+          p-placeholder="Digite sua senha"
+          [ngModel]="password()"
+          (ngModelChange)="password.set($event)">
+        </po-password>
+
+        @if (errorMessage()) {
+          <div class="login-error rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700" role="alert">
+            <span class="font-semibold">Não foi possível entrar.</span>
+            <span class="ml-1">{{ errorMessage() }}</span>
+          </div>
+        }
+
+        <po-button
+          class="login-submit block w-full"
+          p-label="Entrar no painel"
+          p-kind="primary"
+          [p-loading]="loading()">
+        </po-button>
+      </form>
+
+      <div class="demo-hint mt-5 flex gap-3 rounded-xl border border-blue-100 bg-blue-50/70 p-4">
+        <span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white text-blue-600" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 11v5m0-8h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <p class="text-xs font-semibold text-slate-700">Acesso de demonstração</p>
+          <p class="mt-1 text-xs leading-5 text-slate-500">
+            Usuário <strong class="font-medium text-slate-700">admin</strong>
+            <span class="mx-1 text-slate-300">·</span>
+            Senha <strong class="font-medium text-slate-700">admin</strong>
+          </p>
+        </div>
+      </div>
+
+      <p class="mt-6 text-center text-xs text-slate-400 lg:text-left">
+        © 2026 Cloud Panel · Ambiente de demonstração.
+      </p>
+    </section>
+  </main>
 </div>

@@ -1,0 +1,100 @@
+.login-layout {
+  background: #f8fafc;
+}
+
+.login-visual {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgb(37 99 235 / 26%), transparent 36%),
+    linear-gradient(145deg, #0b1224 0%, #111d37 55%, #102b50 100%);
+}
+
+.login-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgb(255 255 255 / 13%) 0.7px, transparent 0.7px);
+  background-size: 22px 22px;
+  opacity: 0.28;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+}
+
+.login-orb {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgb(147 197 253 / 12%);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.login-orb-one {
+  top: 13%;
+  right: -15rem;
+  width: 35rem;
+  height: 35rem;
+  box-shadow:
+    0 0 0 3.5rem rgb(147 197 253 / 3%),
+    0 0 0 7rem rgb(147 197 253 / 2%);
+}
+
+.login-orb-two {
+  right: 12%;
+  bottom: 8%;
+  width: 11rem;
+  height: 11rem;
+  border-color: rgb(34 211 238 / 17%);
+}
+
+.login-brand-mark,
+.login-mobile-mark {
+  background: linear-gradient(145deg, #3b82f6, #2563eb);
+  box-shadow: 0 8px 24px rgb(37 99 235 / 28%);
+}
+
+.login-feature {
+  backdrop-filter: blur(12px);
+}
+
+.login-main {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(219 234 254 / 45%), transparent 35%),
+    #f8fafc;
+}
+
+.login-submit {
+  margin-top: 0.5rem;
+}
+
+.login-submit ::ng-deep button {
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 0.625rem;
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #fff !important;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgb(37 99 235 / 20%);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.login-submit ::ng-deep button:hover:not(:disabled) {
+  background-color: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 6px 14px rgb(37 99 235 / 25%);
+}
+
+.login-submit ::ng-deep button:focus-visible {
+  outline: 3px solid rgb(59 130 246 / 35%);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  .login-main {
+    background:
+      radial-gradient(ellipse at 100% 0%, rgb(219 234 254 / 55%), transparent 32%),
+      #f8fafc;
+  }
+}
