@@ -1,10 +1,12 @@
-<div class="login-page">
-  <div class="login-card">
+<div class="flex min-h-screen items-center justify-center">
+  <div class="grid px-40 py-20 items-center justify-items-center gap-2 rounded-xl bg-blue-200 shadow-blue-400 shadow-2xl">
 
-    <h2>Cloud Panel</h2>
+    <h2 class="text-3xl font-bold">Cloud Panel</h2>
+
     <p>Acesse sua conta para continuar.</p>
 
     <po-input
+      class="w-full"
       name="login"
       p-label="Usuário"
       p-placeholder="Digite seu usuário"
@@ -13,6 +15,7 @@
     </po-input>
 
     <po-password
+      class="w-full"
       name="password"
       p-label="Senha"
       p-placeholder="Digite sua senha"
@@ -21,17 +24,18 @@
     </po-password>
 
     @if (errorMessage()) {
-      <p class="error-message">{{ errorMessage() }}</p>
+      <p class="text-red-600">{{ errorMessage() }}</p>
     }
 
     <po-button
+      class="po-md-6"
       p-label="Entrar"
       p-kind="primary"
       [p-loading]="loading()"
       (p-click)="entrar()">
     </po-button>
 
-    <small>Usuário de demonstração: admin / admin</small>
+    <p>Usuário de demonstração: admin / admin</p>
 
   </div>
 </div>

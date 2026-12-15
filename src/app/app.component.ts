@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
 import {
   PoMenuItem,
@@ -8,6 +8,7 @@ import {
   PoToolbarModule,
 } from '@po-ui/ng-components';
 import { RouterModule } from '@angular/router';
+import { AuthService } from './core/services/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -22,8 +23,16 @@ import { RouterModule } from '@angular/router';
   styleUrls: ['./app.component.css'],
 })
 export class AppComponent {
+  private authService = inject(AuthService);
   readonly menus: Array<PoMenuItem> = [
-    { label: 'Home', action: this.onClick.bind(this) },
+    { label: 'Dashboard', action: this.onClick.bind(this) },
+    { label: 'Servidores', action: () => '' },
+    { label: 'Bancos', action: () => '' },
+    { label: 'Storage', action: () => '' },
+    { label: 'Monitoramento', action: () => '' },
+    { label: 'Usuários', action: () => '' },
+    { label: 'Configurações', action: () => '' },
+    { label: 'Logout', action: () => this.authService.logout() },
   ];
 
   private onClick() {

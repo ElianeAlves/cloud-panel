@@ -1,1 +1,4 @@
+@layer theme, base, po-ui, components, utilities;
+
 @import "tailwindcss";
+@import "../node_modules/@po-ui/style/css/po-theme-default.min.css" layer(po-ui);
