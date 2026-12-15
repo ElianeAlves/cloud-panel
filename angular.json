@@ -32,8 +32,8 @@
               }
             ],
             "styles": [
-              "./node_modules/@po-ui/style/css/po-theme-default.min.css",
-              "src/styles.scss"
+              "node_modules/@po-ui/style/css/po-theme-default.min.css",
+              "src/styles.css"
             ],
             "scripts": []
           },
@@ -92,8 +92,8 @@
               }
             ],
             "styles": [
-              "./node_modules/@po-ui/style/css/po-theme-default.min.css",
-              "src/styles.scss"
+              "node_modules/@po-ui/style/css/po-theme-default.min.css",
+              "src/styles.css"
             ],
             "scripts": []
           }
