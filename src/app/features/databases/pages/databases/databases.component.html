@@ -1,0 +1,90 @@
+<main class="databases-page mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">
+  <header class="mb-7">
+    <p class="mb-1 text-sm font-medium text-slate-500">Infraestrutura</p>
+    <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Bancos de dados</h1>
+    <p class="mt-1 text-sm text-slate-500">Gerencie seus bancos, conexões e rotinas de backup.</p>
+  </header>
+
+  <section aria-label="Resumo dos bancos" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    @for (metric of metrics; track metric.label) {
+      <article class="database-metric rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="mb-5 flex items-center justify-between gap-3">
+          <h2 class="text-sm font-medium text-slate-500">{{ metric.label }}</h2>
+          <span class="summary-icon" [ngClass]="'summary-icon-' + metric.accent" aria-hidden="true"></span>
+        </div>
+        <p class="text-3xl font-semibold tracking-tight text-slate-900">{{ metric.value }}</p>
+        <p class="mt-2 text-xs text-slate-500">{{ metric.detail }}</p>
+      </article>
+    }
+  </section>
+
+  <section class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_0.6fr]">
+    <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div class="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">Instâncias de banco</h2>
+          <p class="mt-1 text-sm text-slate-500">Visão geral dos bancos gerenciados</p>
+        </div>
+        <span class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+          {{ databases.length }} instâncias
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[700px] border-collapse text-left">
+          <thead>
+            <tr class="border-b border-slate-100 text-xs font-medium uppercase tracking-wide text-slate-400">
+              <th class="pb-3 pr-4">Banco</th>
+              <th class="pb-3 pr-4">Região</th>
+              <th class="pb-3 pr-4">Armazenamento</th>
+              <th class="pb-3 pr-4">Conexões</th>
+              <th class="pb-3 pr-4">Backup</th>
+              <th class="pb-3">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            @for (database of databases; track database.name) {
+              <tr>
+                <td class="py-4 pr-4">
+                  <p class="text-sm font-medium text-slate-800">{{ database.name }}</p>
+                  <p class="mt-1 text-xs text-slate-400">{{ database.engine }} {{ database.version }}</p>
+                </td>
+                <td class="py-4 pr-4 text-sm text-slate-600">{{ database.region }}</td>
+                <td class="py-4 pr-4 text-sm text-slate-600">{{ database.storage }}</td>
+                <td class="py-4 pr-4 text-sm text-slate-600">{{ database.connections }}</td>
+                <td class="py-4 pr-4 text-sm text-slate-600">{{ database.backup }}</td>
+                <td class="py-4">
+                  <po-tag [p-label]="database.status" [p-type]="tagTypes[database.statusType]"></po-tag>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div class="mb-5">
+        <h2 class="text-base font-semibold text-slate-900">Atividade recente</h2>
+        <p class="mt-1 text-sm text-slate-500">Backups e alterações</p>
+      </div>
+      <ul class="space-y-5">
+        @for (activity of activities; track activity.title) {
+          <li class="flex gap-3">
+            <span class="activity-marker" [ngClass]="'activity-marker-' + activity.kind" aria-hidden="true"></span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-medium text-slate-800">{{ activity.title }}</h3>
+              <p class="mt-1 text-xs text-slate-500">{{ activity.description }}</p>
+              <time class="mt-2 block text-xs text-slate-400">{{ activity.time }}</time>
+            </div>
+          </li>
+        }
+      </ul>
+    </article>
+  </section>
+
+  <footer class="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+    <span>Cloud Panel · Ambiente de demonstração</span>
+    <span>Dados mockados para visualização</span>
+  </footer>
+</main>

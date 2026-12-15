@@ -34,6 +34,14 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'databases',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/databases/pages/databases/databases.component').then(
+        (m) => m.DatabasesComponent,
+      ),
+  },
+  {
     path: '',
     redirectTo: 'dashboard',
     pathMatch: 'full',

@@ -27,7 +27,7 @@ export class AppComponent {
   readonly menus: Array<PoMenuItem> = [
     { label: 'Dashboard', link: '/dashboard' },
     { label: 'Servidores', link: '/servers' },
-    { label: 'Bancos', action: () => '' },
+    { label: 'Bancos', link: '/databases' },
     { label: 'Storage', link: '/storage' },
     { label: 'Monitoramento', action: () => '' },
     { label: 'Usuários', action: () => '' },
